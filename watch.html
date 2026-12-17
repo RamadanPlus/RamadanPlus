@@ -5,11 +5,13 @@
 <title>Watch | Ramadan+</title>
 <style>
 :root{color-scheme:dark;--bg:#101d2c;--gold:#e8c77e;--text:#f7f0e3;--muted:#c2c8cd}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 90% 0%,#234942 0%,transparent 55%),var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}a{color:inherit}header,main,footer{max-width:1180px;margin:auto;padding:20px clamp(18px,4vw,48px)}header{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:1.4rem;font-weight:800;letter-spacing:-.04em;text-decoration:none}.brand span,.arabic,.eyebrow{color:var(--gold)}.back{font-size:.9rem;text-decoration:none;color:var(--muted)}.eyebrow{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.17em}h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;margin:10px 0 6px}h2{font-size:1.5rem;margin:0}.sub{color:var(--muted);margin:0 0 24px}.player{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 12px 36px #0005;min-height:200px}.player iframe{display:block;border:0;width:100%;height:100%}.now{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0 20px}.now strong{font-size:1.2rem}.now span{color:var(--muted);font-size:.85rem}.heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid #ffffff22;padding:23px 0 14px}.count{color:var(--muted);font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}.episode{font:inherit;color:inherit;background:#ffffff09;border:1px solid #ffffff20;border-radius:12px;padding:0;overflow:hidden;text-align:left;cursor:pointer;min-width:0}.episode:hover,.episode[aria-current=true]{border-color:var(--gold);background:#e8c77e12}.episode:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(130deg,#254b41,#101d2c);display:grid;place-items:center}.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.play{position:relative;display:grid;place-items:center;background:#0009;border-radius:50%;width:38px;height:38px;color:white}.epmeta{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:12px}.epmeta small{color:var(--gold);font-size:.72rem}.help,#status,footer{font-size:.88rem;color:var(--muted)}.help a{color:var(--gold)}#status:empty{display:none}footer{margin-top:30px}@media(max-width:530px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.epmeta{padding:10px;font-size:.9rem;flex-wrap:wrap}.now{align-items:flex-start;flex-direction:column}.player{border-radius:9px}header{padding-bottom:8px}}
+.seasons{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}.seasons[hidden]{display:none}.season{display:inline-block;padding:9px 18px;border:1px solid #e8c77e77;border-radius:8px;color:var(--gold);text-decoration:none;font-weight:700}.season[aria-current=true]{background:var(--gold);color:#101d2c}.season:hover{border-color:var(--gold)}
 </style></head>
 <body>
 <header><a class="brand" href="./index.html">Ramadan<span>+</span></a><a class="back" href="./index.html#collection">← Back to collection</a></header>
 <main>
 <div class="eyebrow">Ramadan classics</div><h1 id="title"></h1><p id="subtitle" class="sub"></p>
+<nav class="seasons" id="seasons" aria-label="Choose a season" hidden></nav>
 <div class="player" id="player-area"><iframe id="video" title="Show playlist" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 <div class="now"><strong id="now">Episode 1</strong><span id="now-note">Ready to watch</span></div>
 <div class="heading"><h2>Episodes</h2><span id="count" class="count"></span></div>
@@ -18,12 +20,16 @@
 <p class="help">Episodes follow the original playlist order. If the list does not load, use the playlist controls inside the video player. If playback is unavailable, <a id="original" target="_blank" rel="noopener noreferrer">open the original playlist</a>.</p>
 </main><footer>Ramadan Plus · A growing collection of Ramadan entertainment.</footer>
 <script>
-const shows={sherihan:{title:"Fawazeer Sherihan",subtitle:"ألف ليلة وليلة · شريهان · 1987",id:"PL9KkecclNUBT3yVEcdJ1rky5pEaAom80F"},nelly:{title:"Fawazeer Al-Khatba",subtitle:"فوازير الخاطبة · نيللي · 1981",id:"PL9KkecclNUBQsxzIQHOFmoDrL3fq9HRec"},nelly_sherihan:{title:"Nelly & Sherihan",subtitle:"نيللي وشريهان · 2016 · Egyptian comedy",id:"PLoooqPoxRcqdlVHpij7hbL2QiGAX3ToxG"}};
+const shows={sherihan:{title:"Fawazeer Sherihan",subtitle:"ألف ليلة وليلة · شريهان · 1987",id:"PL9KkecclNUBT3yVEcdJ1rky5pEaAom80F"},nelly:{title:"Fawazeer Al-Khatba",subtitle:"فوازير الخاطبة · نيللي · 1981",id:"PL9KkecclNUBQsxzIQHOFmoDrL3fq9HRec"},nelly_sherihan:{title:"Nelly & Sherihan",subtitle:"نيللي وشريهان · 2016 · Egyptian comedy",id:"PLoooqPoxRcqdlVHpij7hbL2QiGAX3ToxG"},el_beit_beity:{title:"El Beit Beity",subtitle:"البيت بيتي · 2022–2024 · Egyptian horror comedy",seasons:[{label:"Season 1",id:"PLUDdDDmQzx4rR7iaLWZqCkpTVJyHmUx67"},{label:"Season 2",id:"PLbcIz1MsL7gby0KrNlG-y7tm64kfZMkqA"}]}};
 const key=new URLSearchParams(location.search).get("show");
-const show=Object.prototype.hasOwnProperty.call(shows,key)?shows[key]:shows.sherihan;
+const base=Object.prototype.hasOwnProperty.call(shows,key)?shows[key]:shows.sherihan;
+const requestedSeason=new URLSearchParams(location.search).get("season");
+const season=base.seasons&&requestedSeason==="2"?2:1;
+const show=base.seasons?{...base,id:base.seasons[season-1].id}:base;
 const by=id=>document.getElementById(id);
 document.title=show.title+" | Ramadan+";
 by("title").textContent=show.title;by("subtitle").textContent=show.subtitle;
+if(show.seasons){const nav=by("seasons");nav.hidden=false;show.seasons.forEach((s,i)=>{const a=document.createElement("a");a.className="season";a.href="./watch.html?show="+encodeURIComponent(key)+"&season="+(i+1);a.textContent=s.label;if(i+1===season)a.setAttribute("aria-current","true");nav.append(a);});}
 by("original").href="https://www.youtube.com/playlist?list="+encodeURIComponent(show.id);
 const query=new URLSearchParams({listType:"playlist",list:show.id,index:"0",playsinline:"1",enablejsapi:"1",origin:location.origin});
 by("video").src="https://www.youtube.com/embed?"+query.toString();
