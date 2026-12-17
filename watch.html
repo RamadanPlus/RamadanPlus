@@ -18,7 +18,7 @@
 <p class="help">Episodes follow the original playlist order. If the list does not load, use the playlist controls inside the video player. If playback is unavailable, <a id="original" target="_blank" rel="noopener noreferrer">open the original playlist</a>.</p>
 </main><footer>Ramadan Plus · A growing collection of Ramadan entertainment.</footer>
 <script>
-const shows={sherihan:{title:"Fawazeer Sherihan",subtitle:"ألف ليلة وليلة · شريهان · 1987",id:"PL9KkecclNUBT3yVEcdJ1rky5pEaAom80F"},nelly:{title:"Fawazeer Al-Khatba",subtitle:"فوازير الخاطبة · نيللي · 1981",id:"PL9KkecclNUBQsxzIQHOFmoDrL3fq9HRec"}};
+const shows={sherihan:{title:"Fawazeer Sherihan",subtitle:"ألف ليلة وليلة · شريهان · 1987",id:"PL9KkecclNUBT3yVEcdJ1rky5pEaAom80F"},nelly:{title:"Fawazeer Al-Khatba",subtitle:"فوازير الخاطبة · نيللي · 1981",id:"PL9KkecclNUBQsxzIQHOFmoDrL3fq9HRec"},nelly_sherihan:{title:"Nelly & Sherihan",subtitle:"نيللي وشريهان · 2016 · Egyptian comedy",id:"PLoooqPoxRcqdlVHpij7hbL2QiGAX3ToxG"}};
 const key=new URLSearchParams(location.search).get("show");
 const show=Object.prototype.hasOwnProperty.call(shows,key)?shows[key]:shows.sherihan;
 const by=id=>document.getElementById(id);
