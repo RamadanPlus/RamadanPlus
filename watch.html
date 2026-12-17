@@ -21,6 +21,7 @@
 </main><footer>Ramadan Plus · A growing collection of Ramadan entertainment.</footer>
 <script>
 const shows={sherihan:{title:"Fawazeer Sherihan",subtitle:"ألف ليلة وليلة · شريهان · 1987",id:"PL9KkecclNUBT3yVEcdJ1rky5pEaAom80F"},nelly:{title:"Fawazeer Al-Khatba",subtitle:"فوازير الخاطبة · نيللي · 1981",id:"PL9KkecclNUBQsxzIQHOFmoDrL3fq9HRec"},nelly_sherihan:{title:"Nelly & Sherihan",subtitle:"نيللي وشريهان · 2016 · Egyptian comedy",id:"PLoooqPoxRcqdlVHpij7hbL2QiGAX3ToxG"},el_beit_beity:{title:"El Beit Beity",subtitle:"البيت بيتي · 2022–2024 · Egyptian horror comedy",seasons:[{label:"Season 1",id:"PLUDdDDmQzx4rR7iaLWZqCkpTVJyHmUx67"},{label:"Season 2",id:"PLbcIz1MsL7gby0KrNlG-y7tm64kfZMkqA"}]}};
+shows.anbar_al_mout={title:"Anbar Al Mout",subtitle:"عنبر الموت · 2026 · Egyptian psychological thriller",id:"PLFY8sLBI87zA"};
 const key=new URLSearchParams(location.search).get("show");
 const base=Object.prototype.hasOwnProperty.call(shows,key)?shows[key]:shows.sherihan;
 const requestedSeason=new URLSearchParams(location.search).get("season");
